@@ -37,7 +37,7 @@ This session is designed to serve three overlapping partner audiences in the sam
 | # | Module | Focus |
 | --- | --- | --- |
 | 0 | Welcome & Access | Environment access, objectives |
-| 1 | Platform Overview | DAP Portal: Home, Assets, Catalog, Identity Management; onboarding prerequisites (PowerStore certificate/account, PowerEdge, entitlement tokens/certificates DDPC only) |
+| 1 | Platform Overview | DAP Portal: Home, Assets, Catalog, Identity Management; onboarding prerequisites (PowerStore certificate/account, PowerEdge, entitlement tokens/certificates) |
 | 2 | Orchestrator Dashboard | Alerts, Events, Infrastructure & Deployments health, Rules & Tags |
 | 3 | Orchestrator Administrator | Administration menu: System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates |
 | 4 | Inventory & Infrastructure | Filter/browse Private Cloud, Edge, AI, Storage, Network, External Connection, Free Pool; External Connection vCenter/Import to NativeEdge; PowerStore Manager link; Dell Private Cloud plugin showcase via vSphere; drill into a node |

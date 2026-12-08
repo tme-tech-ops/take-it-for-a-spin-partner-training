@@ -114,7 +114,7 @@ By the end of the session, attendees will be able to:
 - **Additional Services** (AIOps Integration, AI Solution Assistant) is not shown in this build, so mention it only as roadmap if asked.
 - **PowerStore onboarding prerequisites:** Mention that onboarding PowerStore arrays requires a dedicated local PowerStore account with the Storage Administrator role, and TLS trust with the PowerStore management certificate. The DAP OXY component must be able to reach the floating management IP and all cluster nodes.
 - **PowerEdge onboarding:** Note that PowerEdge servers can be onboarded as individual assets or as part of clusters (Private Cloud, Free Pool). Onboarding typically involves network connectivity, credentials, and discovery mechanisms.
-- **Entitlement tokens and certificates:** Explain that entitlement tokens and certificates are DDPC (Dell Demo Center) only features used for validating access and licensing in the demo environment. These are not used in production DAP deployments.
+- **Entitlement tokens and certificates:** These live in the Portal under **Settings → Entitlement**, on the **Tokens**, **Support Account**, **Certificates**, and **Licenses** tabs. A token is pasted in from the customer's Dell **My Account**.
 
 **Demo:** Log into the Portal, tour each card, click the **Orchestrator** card (labelled "Go to Orchestrator" in the On-Premises experience).
 
@@ -261,9 +261,9 @@ By the end of the session, attendees will be able to:
 
 PowerStore arrays appear as **Storage** assets in DAP once onboarded. Use these points when attendees ask about PowerStore lifecycle management:
 
-- **Prerequisites for onboarding:** PowerStore T or Q model running **PowerStoreOS 3.0 or later** (PowerStoreOS 4.0 or later is required for DAP-orchestrated software upgrades); a dedicated local PowerStore account with the **Storage Administrator** role; TLS trust with the PowerStore management certificate; the DAP OXY component able to reach the floating management IP and all cluster nodes.
+- **Prerequisites for onboarding:** PowerStore T or Q model; a dedicated local PowerStore account with the **Storage Administrator** role; TLS trust with the PowerStore management certificate; the DAP OXY component able to reach the floating management IP and all cluster nodes.
 - **Onboarding flow:** In the DAP Portal, go to **Home → Go to Assets → Add Assets → Storage**. Enter the floating management IP, the dedicated Storage Administrator credentials, and certificate information, then click **Onboard**.
-- **In the Orchestrator:** Once onboarded, the PowerStore cluster is visible under **Inventory → Infrastructure**. Available actions include editing properties, testing the connection, running a **Pre-Update Health Check (PUHC)**, and upgrading **PowerStoreOS** (PowerStoreOS 4.0 or later).
+- **In the Orchestrator:** Once onboarded, the PowerStore cluster is visible under **Inventory → Infrastructure**. Available actions include editing properties, testing the connection, running a **Pre-Update Health Check (PUHC)**, and updating **PowerStoreOS**.
 - **Health checks:**
   - **System Check** — built into PowerStoreOS; run before maintenance and periodically.
   - **Pre-Update Health Check (PUHC)** — included with update packages; must pass before the OS update can be applied.
