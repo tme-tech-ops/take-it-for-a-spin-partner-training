@@ -18,7 +18,7 @@ The training covers the DAP Portal (Home, Assets, Catalog, Identity Management),
 | 0.4 | 28-Aug-2026 | Swapped Module 3 (Inventory) and Module 4 (Identity Management) order |
 | 0.5 | 28-Aug-2026 | Renamed Module 3 to "Orchestrator Administrator" with expanded tab coverage (System Settings, Entitlement, Security, Plugins, Support); added simulator note to abstract |
 | 0.6 | 28-Aug-2026 | Added instructor pre-session note to pre-create demo room with 1510 HOL; added facilitation note to minimize lab guide to right side |
-| 0.7 | 28-Aug-2026 | Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates (DDPC only) references to Module 1 |
+| 0.7 | 28-Aug-2026 | Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates references to Module 1 |
 | 0.8 | 28-Aug-2026 | Enhanced Module 4 with detailed walkthroughs for each Infrastructure filter chip; added External Connection vCenter/Import to NativeEdge, PowerStore Manager link, and Dell Private Cloud plugin showcase via vSphere with all tabs |
 | 0.9 | 28-Aug-2026 | Changed specific vCenter connection name to generic vSphere connection reference in External Connection walkthrough |
 | 1.3 | 08-Dec-2026 | Updated for the DAP 2.1.1.3 simulator: Portal Home, Orchestrator Administration menu, Network chip and cluster types, PowerStore side panel and versions, Launch Dell Private Cloud and VCF consoles, blueprint Type column, `DPC_vSphere_Cluster_Deploy` wizard pages, Drift column, Blueprint Assist in the Studio desktop |
@@ -112,7 +112,7 @@ By the end of the session, attendees will be able to:
 - The Portal Home page is the entry point above the Orchestrator. Under **Explore the Portal**: **Assets** (onboard/monitor Dell hardware), **Catalog** (curated library of validated blueprints/plugins), **Identity Management** (users/access). **Licenses** and **Tag Library** cards may also appear.
 - **Manage Your Infrastructure → Orchestrator** is where day-to-day inventory, blueprint, and deployment work happens. In the real product it opens in a new tab; in the simulator it opens in the same tab.
 - **Additional Services** (AIOps Integration, AI Solution Assistant) is not shown in this build, so mention it only as roadmap if asked.
-- **PowerStore onboarding prerequisites:** Mention that onboarding PowerStore arrays requires a dedicated local PowerStore account with the Storage Administrator role, and TLS trust with the PowerStore management certificate. The DAP OXY component must be able to reach the floating management IP and all cluster nodes.
+- **PowerStore onboarding prerequisites:** Mention that onboarding PowerStore arrays requires a dedicated local PowerStore account with the Storage Administrator role, and TLS trust with the PowerStore management certificate. The Orchestrator (or an Orchestrator Proxy) must be able to reach the floating management IP and all cluster nodes.
 - **PowerEdge onboarding:** Note that PowerEdge servers can be onboarded as individual assets or as part of clusters (Private Cloud, Free Pool). Onboarding typically involves network connectivity, credentials, and discovery mechanisms.
 - **Entitlement tokens and certificates:** These live in the Portal under **Settings → Entitlement**, on the **Tokens**, **Support Account**, **Certificates**, and **Licenses** tabs. A token is pasted in from the customer's Dell **My Account**.
 
@@ -261,7 +261,7 @@ By the end of the session, attendees will be able to:
 
 PowerStore arrays appear as **Storage** assets in DAP once onboarded. Use these points when attendees ask about PowerStore lifecycle management:
 
-- **Prerequisites for onboarding:** PowerStore T or Q model; a dedicated local PowerStore account with the **Storage Administrator** role; TLS trust with the PowerStore management certificate; the DAP OXY component able to reach the floating management IP and all cluster nodes.
+- **Prerequisites for onboarding:** PowerStore T or Q model; a dedicated local PowerStore account with the **Storage Administrator** role; TLS trust with the PowerStore management certificate; the Orchestrator (or an Orchestrator Proxy) able to reach the floating management IP and all cluster nodes.
 - **Onboarding flow:** In the DAP Portal, go to **Home → Go to Assets → Add Assets → Storage**. Enter the floating management IP, the dedicated Storage Administrator credentials, and certificate information, then click **Onboard**.
 - **In the Orchestrator:** Once onboarded, the PowerStore cluster is visible under **Inventory → Infrastructure**. Available actions include editing properties, testing the connection, running a **Pre-Update Health Check (PUHC)**, and updating **PowerStoreOS**.
 - **Health checks:**

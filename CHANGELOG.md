@@ -17,8 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added on-premises login option instruction in Student Lab Guide.
 - Added lab guide minimization note in Student Lab Guide.
 - Added simulator note to abstract in both Instructor Guide and Student Lab Guide, clarifying that the environment is built from a live functional environment.
-- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates (DDPC only) references to Module 1 in Instructor Guide.
-- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates (DDPC only) references to Lab 1 in Student Lab Guide.
+- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates references to Module 1 in Instructor Guide.
+- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates references to Lab 1 in Student Lab Guide.
 - Updated README.md master agenda to include onboarding prerequisites in Module 1 description.
 - Enhanced Module 4 in Instructor Guide with detailed walkthroughs for each Infrastructure filter chip (All, Private Cloud, Edge, Storage, AI, External Connection, Free Pool).
 - Added External Connection walkthrough in Module 4 showing vCenter connection and Import to NativeEdge option for stopped VMs.
