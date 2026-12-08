@@ -2,4 +2,4 @@
 
 **15 minutes**
 
-**Checkpoint:** You should be able to state how many assets are Online and how many deployments are Completed/Failed in the current environment.
+**Checkpoint:** You should be able to find your deployment, state its Status and Drift, and name the blueprint and revision it was deployed from.

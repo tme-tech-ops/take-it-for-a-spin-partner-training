@@ -30,6 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed (Unreleased)
 
+- Updated the Student guide (v1.3), Instructor guide, screen flow slides, and README for the DAP 2.1.1.3 simulator: Portal Home ("Explore the Portal" and its card text), the Orchestrator's Administration menu in the left navigation, the Network chip and current Private Cloud clusters, the PowerStore side panel, versions and Pre-Update Health Check, the Dell Private Cloud plugin views and VCF consoles, the blueprint Type and Deployment Type columns, Utility Blueprints, `DPC_vSphere_Cluster_Deploy` and its input pages, the Drift column, and Blueprint Assist on the Desktop tab.
+
 - Rewrote the Student Lab Guide (v1.1): added lab overview with timings, key terms, note-taking table for Lab 2, and checkpoint questions for every lab; split Labs 1 and 3 into parts; fixed duplicate filter chip, broken formatting, and Lab 5/6 step inconsistencies; removed em-dashes.
 
 - Simplified instructor guide checklist wording (removed redundant jumphost reference).

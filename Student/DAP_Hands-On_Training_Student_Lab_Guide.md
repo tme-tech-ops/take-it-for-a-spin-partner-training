@@ -10,7 +10,7 @@ Use this guide alongside the instructor's walkthrough. It does not cover everyth
 
 The modules run in a simulator built from a live DAP environment, so the screens and workflows match the real product.
 
-The training covers the DAP Portal (Home, Assets, Catalog, Identity Management), the Orchestrator Dashboard, Orchestrator Administrator settings (System Settings, Entitlement, Security, Plugins, Support), multi-asset Inventory & Infrastructure (Private Cloud, Edge, Storage, AI, External Connection, Free Pool), the Blueprints Catalog, end-to-end blueprint deployment, and deployment monitoring. Special emphasis is placed on PowerStore storage onboarding and lifecycle management, PowerEdge onboarding, External Connection options (vCenter/Import to NativeEdge), and the Dell Private Cloud plugin showcase via vSphere.
+The training covers the DAP Portal (Home, Assets, Catalog, Identity Management), the Orchestrator Dashboard, Orchestrator Administrator settings (System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates), multi-asset Inventory & Infrastructure (Private Cloud, Edge, AI, Storage, Network, External Connection, Free Pool), the Blueprints Catalog, end-to-end blueprint deployment, and deployment monitoring. Special emphasis is placed on PowerStore storage onboarding and lifecycle management, PowerEdge onboarding, External Connection options (vCenter/Import to NativeEdge), and the Dell Private Cloud plugin showcase via vSphere.
 
 ### Revisions
 
@@ -28,6 +28,7 @@ The training covers the DAP Portal (Home, Assets, Catalog, Identity Management),
 | 1.0 | 08-Oct-2026 | Updated for accuracy against the latest releases |
 | 1.1 | 09-Oct-2026 | Restructured modules into parts; added module overview, key terms, note-taking tables, and checkpoint questions; tightened wording |
 | 1.2 | 15-Oct-2026 | Reconciled module structure with Instructor guide: split Module 1 into separate Platform Overview and Orchestrator Dashboard modules; renumbered to 7 modules to align with Instructor agenda |
+| 1.3 | 08-Dec-2026 | Updated for the DAP 2.1.1.3 simulator: Portal Home headings and cards, Orchestrator Administration menu, Network chip, PowerStore versions and side panel, blueprint and deployment columns, `DPC_vSphere_Cluster_Deploy` wizard pages, Blueprint Assist in the Studio desktop |
 
 ### Disclaimer
 
@@ -53,6 +54,16 @@ This is a simulated environment populated with placeholder data for demonstratio
 3. Open the DAP "Take It For a Spin" room using the URL your instructor provides.
 4. From the list of Hands-On Labs, launch the lab your instructor specifies.
 
+The lab opens on the DAP Portal **Home** page. A tab strip runs along the top of the lab:
+
+| Control | What it does |
+| --- | --- |
+| **Portal / Orchestrator** tab | The DAP Portal, and the Orchestrator when you open it from the Portal. Most modules happen here. |
+| **Desktop** tab | A simulated Windows workstation with a terminal, Visual Studio Code, and shortcuts to other consoles. |
+| **Sites** tab | A view of the physical estate and FIDO Device Onboarding. |
+| **SaaS / On-Premises** switch | Shows the SaaS or On-Premises experience. Leave it on **SaaS** unless your instructor says otherwise. |
+| **Populated / Empty** switch | Shows a populated estate or an empty one. Leave it on **Populated**. |
+
 Your instructor will orient you within the lab environment.
 
 ---
@@ -63,7 +74,7 @@ Your instructor will orient you within the lab environment.
 | --- | --- | --- |
 | 1 | Platform Overview (Home, Assets, Catalog, Identity Management cards) |
 | 2 | Orchestrator Dashboard |
-| 3 | Orchestrator Administrator (System Settings, Entitlement, Security, Plugins, Support) |
+| 3 | Orchestrator Administrator (System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates) |
 | 4 | Inventory & Infrastructure deep dive |
 | 5 | Blueprints Catalog |
 | 6 | Deploy a Blueprint (guided lab) |
@@ -77,7 +88,7 @@ Your instructor will orient you within the lab environment.
 | **Orchestrator** | Where inventory, blueprints, and deployments are managed day to day |
 | **Blueprint** | A deployable automation package that defines infrastructure or software and how to install it |
 | **Offer Blueprint** | A blueprint for a specific product or configuration that you deploy directly |
-| **Utility Blueprint** | A blueprint that supports the infrastructure or services behind a deployment; not deployed directly |
+| **Utility Blueprint** | A blueprint that sets up or maintains shared infrastructure, such as onboarding, node restore, or VM import |
 | **Deployment** | An instance of a blueprint, created when you deploy it |
 | **Free Pool** | Servers that are online and ready for provisioning but not yet assigned to a cluster |
 | **External Connection** | A connection to an existing external platform, such as Kubernetes or vCenter |
@@ -88,16 +99,19 @@ Your instructor will orient you within the lab environment.
 
 **Goal:** Orient yourself to the DAP Portal landing page and its three pillars.
 
-1. Open the DAP Portal URL provided by your instructor.
-2. On the **Home** tab, locate the three cards under **Explore Dell Automation Platform**:
+1. Start on the Portal **Home** page, where the lab opens.
+2. Under **Explore the Portal**, locate the three pillar cards:
 
    | Card | Purpose |
    | --- | --- |
-   | **Assets** | Onboard and view Dell Storage, Network, and Compute devices from one asset register |
-   | **Catalog** | Browse a library of validated and non-validated blueprints and tools |
-   | **Identity Management** | Manage users and access for the Portal and Orchestrator |
+   | **Assets** | Onboard and monitor all of your Dell hardware from a centralized location |
+   | **Catalog** | Access a curated library of validated blueprints and plugins |
+   | **Identity Management** | Manage users and user access for the Portal and Orchestrator |
 
-3. Follow along as your instructor walks through the Catalog, Identity Management, and Asset onboarding.
+   You may also see **Licenses** and **Tag Library** cards in the same section.
+
+3. Below them, under **Manage Your Infrastructure**, note the **Orchestrator** card. You will use it in Module 2.
+4. Follow along as your instructor walks through the Catalog, Identity Management, and Asset onboarding.
 
 **Onboarding prerequisites to note:**
 
@@ -107,7 +121,7 @@ Your instructor will orient you within the lab environment.
 **Checkpoint**
 
 - Locate all three pillar cards (Assets, Catalog, Identity Management).
-- Find the link to go to the Orchestrator.
+- Find the **Orchestrator** card under **Manage Your Infrastructure**.
 
 ---
 
@@ -115,12 +129,12 @@ Your instructor will orient you within the lab environment.
 
 **Goal:** Read platform health at a glance from the Orchestrator Dashboard.
 
-1. Under **Manage Your Infrastructure**, click **Orchestrator**.
+1. Under **Manage Your Infrastructure**, click the **Orchestrator** card. The Orchestrator opens in the same tab.
 2. Review each area of the Dashboard:
-   - **Alerts (last 24 hours):** Counts by severity (Critical, Error, Warning, Information).
+   - **Alerts (last 24 hours):** Counts by severity (Critical, Error, Warning, Information). Click a count to open the matching alerts.
    - **Events:** A running log of Orchestrator activity.
-   - **Infrastructure and Deployments:** Rings showing asset states (such as Online and Disconnected) and deployment states (such as Completed and Failed).
-   - **Rules and Tags:** Automation rules and resource tags. Rules may be empty in the lab environment.
+   - **Infrastructure and Deployments:** Rings showing asset states (Online, Processing, Disconnected, Maintenance, Updating) and deployment states (Completed, In Progress, Cancelled, Failed).
+   - **Rules and Tags:** Two tabs, **Rules** and **Resource Tags**. Rules may be empty in the lab environment.
 3. Click **View All** next to **Events** to open the full log, then return to the Dashboard.
 
 **Checkpoint**
@@ -130,11 +144,11 @@ Your instructor will orient you within the lab environment.
 
 ---
 
-## Module 3: Orchestrator Administrator (System Settings, Entitlement, Security, Plugins, Support)
+## Module 3: Orchestrator Administrator (System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates)
 
 **Goal:** Learn where the Orchestrator's key administrative settings live.
 
-1. In the Orchestrator, click the gear icon (**Settings**) at the top right.
+1. In the Orchestrator's left navigation, expand **Administration** (the gear icon).
 2. Your instructor will step through each menu. Use the table below to note what the key menus are for:
 
    | Menu | What it is used for |
@@ -143,8 +157,11 @@ Your instructor will orient you within the lab environment.
    | **Plugins** | |
    | **Support** | |
    | **Proxy Servers** | |
+   | **Updates** | |
 
-3. Open the remaining menus and identify the purpose of each.
+3. Open the remaining menus (**System Settings**, **Security**, **Hardware Enablement Kits**, **NativeEdge Policies**) and identify the purpose of each.
+
+> **Note:** The gear icon at the top right of the Portal opens the **Portal** Settings (Identity Management, Entitlement, Audit Log, Tag Library), which are separate from the Orchestrator's Administration menus. **Proxy Servers** appears in the SaaS experience only.
 
 **Checkpoint:** Which menu would you use to:
 
@@ -162,30 +179,31 @@ Your instructor will orient you within the lab environment.
 ### Part A: Filter the Inventory
 
 1. In the left navigation, expand **Inventory** and select **Infrastructure**.
-2. Click each filter chip and watch how the grid changes: **All**, **Private Cloud**, **Edge**, **Storage**, **AI**, **External Connection**, **Free Pool**.
-3. Select **External Connection** and note the Kubernetes and vCenter connections.
-4. Select **Free Pool**. These servers are online and ready for provisioning but not yet assigned to a cluster.
+2. Click each filter chip and watch how the grid changes: **All**, **Private Cloud**, **Edge**, **AI**, **Storage**, **Network**, **External Connection**, **Free Pool**.
+3. Select **Network** and note the PowerSwitch switches.
+4. Select **External Connection** and note the Kubernetes and vCenter connections.
+5. Select **Free Pool**. These servers are online and ready for provisioning but not yet assigned to a cluster.
 
 ### Part B: Drill Into a Host
 
-5. Select **Private Cloud**. Clusters may include VMware vSphere, Red Hat OpenShift, and Nutanix.
-6. Click the expand arrow (`>`) next to a cluster (for example, `demo-ntx01`) to show its member hosts, including service tags and device models.
-7. Click a host's hostname link to open its native management console view.
-8. Close the console and return to the **Infrastructure** grid.
+6. Select **Private Cloud**. The clusters include VMware Cloud Foundation (VCF), VMware vSphere, Nutanix, Red Hat OpenShift, and Azure Local.
+7. Click the expand arrow (`>`) next to a cluster (for example, `demo-ntx01`) to show its member hosts, including service tags and device models.
+8. Click a host's name to open its details page in the Orchestrator. Review its tabs, then return to the **Infrastructure** grid.
+9. Click a cluster's row and locate the **Launch Dell Private Cloud** link. It opens the cluster's native management console (for example, Prism for Nutanix or the vSphere Client for VMware). Your instructor will demonstrate it.
 
 ### Part C: Review PowerStore Storage
 
-9. Select **Storage** and click the PowerStore cluster name (for example, `demo-powerstore01`) to open its summary.
-10. Note the cluster status and the installed PowerStoreOS version.
-11. Click **Run Health Check** and note the available checks: **Pre-Upgrade Health Check (PUHC)** and any installed **Health Check packages**.
-12. Click **Update** and note the installed PowerStoreOS version and whether an upgrade package is available.
-13. Locate the **PowerStore Manager** link. It opens the native PowerStore management interface.
+10. Select **Storage** and click the row of a PowerStore system (for example, `demo-powerstore01`) to open its side panel.
+11. Note the model, the status, and the **Current OS Version** (`demo-powerstore01` runs PowerStoreOS 3.6.1.2).
+12. Click **Run Health Check** and note the available checks: the **Pre-Update Health Check (PUHC)** and any installed **Health Check packages**. The PUHC must pass before the OS update can be applied.
+13. Click **Update** and review **Available Updates**. Note which PowerStoreOS release is offered (`demo-powerstore01` is offered 4.4.0.0).
+14. Locate the **PowerStore Manager** link in the side panel. It opens the native PowerStore management interface.
 
-**Instructor demonstration:** Your instructor will show the Dell Private Cloud plugin in vSphere, covering the **System**, **Physical View**, **Settings**, **Updates** (including zero-day patching), **Security**, and **Support** tabs. Dell Private Cloud outcomes provide the same value propositions, so the outcome is consistent across platforms.
+**Instructor demonstration:** Your instructor will show the Dell Private Cloud plugin in vSphere, covering the **Dashboard**, **System**, **Hosts**, **Physical View**, **Settings**, **Updates** (with **Compliance**, including zero-day patching), **Security**, and **Support** views. All Dell Private Cloud outcomes provide the same views, so administration is consistent across platforms.
 
 **Checkpoint**
 
-- Name at least three of the six infrastructure categories.
+- Name at least three of the seven infrastructure categories.
 - What is a Free Pool asset?
 - What types of External Connection are listed?
 - Where is the PowerStore Manager link?
@@ -198,15 +216,15 @@ Your instructor will orient you within the lab environment.
 **Goal:** Tell Offer Blueprints and Utility Blueprints apart before deploying one.
 
 1. In the left navigation under **Inventory**, select **Blueprints**.
-2. On the **Offer Blueprints** tab, review the grid columns: Name, Status, Revision, Type, Revision Date, Deployments, Created By, Tags.
-3. Click the **Deployments** column header to sort by usage.
-4. Open the **Utility Blueprints** tab. These support the infrastructure and services behind a deployment and are not deployed directly.
+2. On the **Offer Blueprints** tab, review the grid columns: Name, Status, Revision, Type, Deployment Type, Revision Date, Deployments, Created By, Created, Tags.
+3. Look at the **Type** column. It shows who validated each blueprint: **Dell Validated**, **ISV Validated**, **Studio** (built with Dell Automation Studio), or **Not Dell Validated**.
+4. Open the **Utility Blueprints** tab. These set up or maintain shared infrastructure, such as onboarding, node restore, or VM import. They have their own **Deploy** button, and the **Parent Revision** column shows which revision they belong to.
 5. Return to the **Offer Blueprints** tab. You will deploy one of these in Module 6.
 
 **Checkpoint**
 
 - What is the difference between an Offer Blueprint and a Utility Blueprint?
-- Which Offer Blueprint has the most deployments?
+- Find an Offer Blueprint whose Type is **Dell Validated** and one whose Type is **Studio**.
 
 ---
 
@@ -214,11 +232,11 @@ Your instructor will orient you within the lab environment.
 
 **Goal:** Deploy a blueprint end to end using the Deploy wizard, and watch it run.
 
-1. On the **Offer Blueprints** tab, select the blueprint your instructor assigns (for example, `DPC_VSphere_Cluster_Deployment`) and click **Deploy**.
+1. On the **Offer Blueprints** tab, select the blueprint your instructor assigns (for example, `DPC_vSphere_Cluster_Deploy`) and click **Deploy**.
 2. **Deployment Name:** A name is filled in automatically. Change it if you like, and make a note of it for Module 7. Click **Next**.
-3. **Configuration:** Deployment inputs are pre-loaded from a file. Required fields are marked with `*`. Hover over the `ⓘ` icon next to a field for its description. Leave the pre-loaded values unless your instructor tells you otherwise, then click **Next**.
-4. Review the summary and click **Deploy**.
-5. Open the new deployment and select **Logs**. Follow the execution graph and log output until the deployment finishes.
+3. **Input pages:** The inputs are split across one page per group. For `DPC_vSphere_Cluster_Deploy` these are **DPC License**, **Storage**, **Network Services**, **Artifact Source**, **VMware vCenter**, **Hosts**, **Dell Private Cloud VM**, and **Virtual Network**. Every input is already filled in. Required fields are marked with `*`; hover over the `ⓘ` icon next to a field for its description. Leave the values unless your instructor tells you otherwise, and click **Next** on each page.
+4. Review the **Summary** and click **Deploy**.
+5. Open the new deployment and select **Logs**. Follow the log output while it runs. The execution graph appears when the execution finishes.
 
 **Checkpoint:** Your deployment appears in the Deployments list. Its status shows **Deployed** or **In Progress**, depending on the target and the simulation.
 
@@ -230,8 +248,9 @@ Your instructor will orient you within the lab environment.
 
 1. Go to **Inventory > Deployments**.
 2. Find your deployment by name.
-3. Review the columns: Target, Created, Status, Blueprint Name, Revision, Type, Deployments (number of sub-deployments), Last Updated, Tags.
-   - **Status** shows Deployed, Uninstalled, or Failed Install.
+3. Review the columns: Name, Target, Created, Status, Drift, Blueprint Name, Revision, Type, Deployments (number of sub-deployments), Last Updated, Tags.
+   - **Status** shows values such as Deployed, In Progress, Failed Install, and Uninstalled.
+   - **Drift** shows whether the deployed resources still match the blueprint: Drifted, No Drift, or Not Scanned.
    - **Revision** shows which blueprint version the deployment used.
 4. Click your deployment's name to open its Logs and review its execution graph.
 
@@ -251,5 +270,5 @@ You have completed the DAP hands-on session and worked through the core workflow
 ### What's Next?
 
 - **Partners:** Product-specific deployment scenarios, plus customer demo and positioning guidance.
-- **ISVs:** Authoring and publishing your own blueprints with Blueprint Assist, and versioning your Catalog listing.
+- **ISVs:** Authoring and publishing your own blueprints with Blueprint Assist, and versioning your Catalog listing. You can try Blueprint Assist in this lab: open the **Desktop** tab and follow **Instructions.txt** on the desktop. It starts by installing Blueprint Assist from the Downloads folder, then connects the `dap-bpa` CLI to the Orchestrator.
 - **GSIs:** Day-2 operations (updates, drift detection, reinstall), RBAC and multi-tenant standardization, and automation with Rules and Tags.
