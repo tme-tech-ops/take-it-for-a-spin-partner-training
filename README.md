@@ -17,7 +17,7 @@ No prior DAP experience is required; the labs run in a simulated Demo Center env
 | File | Description |
 | --- | --- |
 | [`Instructor/DAP_Hands-On_Training_Instructor_Guide.md`](./Instructor/DAP_Hands-On_Training_Instructor_Guide.md) | Instructor-only: agenda/timing, learning objectives, per-module talking points and audience-relevance notes, facilitation tips, pre-session setup checklist. Not for attendee distribution. |
-| [`Student/DAP_Hands-On_Training_Student_Lab_Guide.md`](./Student/DAP_Hands-On_Training_Student_Lab_Guide.md) | Attendee-facing: Demo Center access steps and 6 step-by-step labs. |
+| [`Student/DAP_Hands-On_Training_Student_Lab_Guide.md`](./Student/DAP_Hands-On_Training_Student_Lab_Guide.md) | Attendee-facing: Demo Center access steps and 7 step-by-step modules. |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Version history of the training materials. |
 
 ## Audience
@@ -37,12 +37,12 @@ This session is designed to serve three overlapping partner audiences in the sam
 | # | Module | Focus |
 | --- | --- | --- |
 | 0 | Welcome & Access | Environment access, objectives |
-| 1 | Platform Overview | DAP Portal: Home, Assets, Catalog, Identity Management; onboarding prerequisites (PowerStore certificate/account, PowerEdge, entitlement tokens/certificates DDPC only) |
+| 1 | Platform Overview | DAP Portal: Home, Assets, Catalog, Identity Management; onboarding prerequisites (PowerStore certificate/account, PowerEdge, entitlement tokens/certificates) |
 | 2 | Orchestrator Dashboard | Alerts, Events, Infrastructure & Deployments health, Rules & Tags |
-| 3 | Orchestrator Administrator | System Settings, Entitlement, Security, Plugins, Support |
-| 4 | Inventory & Infrastructure | Filter/browse Private Cloud, Edge, Storage, AI, External Connection, Free Pool; External Connection vCenter/Import to NativeEdge; PowerStore Manager link; Dell Private Cloud plugin showcase via vSphere; drill into a node |
-| 5 | Blueprints Catalog | Offer vs Utility Blueprints; Deploy / Add / Upload |
-| 6 | Deploy a Blueprint | End-to-end deploy wizard (Deployment Name → Configuration → Summary) |
+| 3 | Orchestrator Administrator | Administration menu: System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates |
+| 4 | Inventory & Infrastructure | Filter/browse Private Cloud, Edge, AI, Storage, Network, External Connection, Free Pool; External Connection vCenter/Import to NativeEdge; PowerStore Manager link; Dell Private Cloud plugin showcase via vSphere; drill into a node |
+| 5 | Blueprints Catalog | Offer vs Utility Blueprints; Type (provenance) column; Deploy / Add / Upload |
+| 6 | Deploy a Blueprint | End-to-end deploy wizard (Deployment Name → input pages → Summary) |
 | 7 | Monitor & Manage Deployments | Deployments list, status, revisions, Day-2 concepts preview |
 | 8 | Wrap-up | Recap flow, audience-specific next steps, Q&A/feedback |
 

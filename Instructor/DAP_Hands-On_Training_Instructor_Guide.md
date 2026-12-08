@@ -6,7 +6,7 @@
 
 This document is provided to assist instructors in delivering the "Dell Automation Platform (DAP) — Take It For a Spin" hands-on training session to **Partners, ISVs (Independent Software Vendors), and GSIs (Global Systems Integrators)**. It contains the session agenda, timing, learning objectives, facilitation notes/talking points, and environment setup checklist. It is a companion to the *DAP Hands-On Training — Student Lab Guide*. While this is a simulator environment, it is built from a live functional environment to provide an authentic hands-on experience.
 
-The training covers the DAP Portal (Home, Assets, Catalog, Identity Management), the Orchestrator Dashboard, Orchestrator Administrator settings (System Settings, Entitlement, Security, Plugins, Support), multi-asset Inventory & Infrastructure (Private Cloud, Edge, Storage, AI, External Connection, Free Pool), the Blueprints Catalog, end-to-end blueprint deployment, and deployment monitoring. Special emphasis is placed on PowerStore storage onboarding and lifecycle management, PowerEdge onboarding, External Connection options (vCenter/Import to NativeEdge), and the Dell Private Cloud plugin showcase via vSphere. The content includes audience-specific relevance notes for Partners, ISVs, and GSIs throughout each module.
+The training covers the DAP Portal (Home, Assets, Catalog, Identity Management), the Orchestrator Dashboard, Orchestrator Administrator settings (System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates), multi-asset Inventory & Infrastructure (Private Cloud, Edge, AI, Storage, Network, External Connection, Free Pool), the Blueprints Catalog, end-to-end blueprint deployment, and deployment monitoring. Special emphasis is placed on PowerStore storage onboarding and lifecycle management, PowerEdge onboarding, External Connection options (vCenter/Import to NativeEdge), and the Dell Private Cloud plugin showcase via vSphere. The content includes audience-specific relevance notes for Partners, ISVs, and GSIs throughout each module.
 
 ### Revisions
 
@@ -18,9 +18,10 @@ The training covers the DAP Portal (Home, Assets, Catalog, Identity Management),
 | 0.4 | 28-Aug-2026 | Swapped Module 3 (Inventory) and Module 4 (Identity Management) order |
 | 0.5 | 28-Aug-2026 | Renamed Module 3 to "Orchestrator Administrator" with expanded tab coverage (System Settings, Entitlement, Security, Plugins, Support); added simulator note to abstract |
 | 0.6 | 28-Aug-2026 | Added instructor pre-session note to pre-create demo room with 1510 HOL; added facilitation note to minimize lab guide to right side |
-| 0.7 | 28-Aug-2026 | Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates (DDPC only) references to Module 1 |
+| 0.7 | 28-Aug-2026 | Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates references to Module 1 |
 | 0.8 | 28-Aug-2026 | Enhanced Module 4 with detailed walkthroughs for each Infrastructure filter chip; added External Connection vCenter/Import to NativeEdge, PowerStore Manager link, and Dell Private Cloud plugin showcase via vSphere with all tabs |
 | 0.9 | 28-Aug-2026 | Changed specific vCenter connection name to generic vSphere connection reference in External Connection walkthrough |
+| 1.3 | 08-Dec-2026 | Updated for the DAP 2.1.1.3 simulator: Portal Home, Orchestrator Administration menu, Network chip and cluster types, PowerStore side panel and versions, Launch Dell Private Cloud and VCF consoles, blueprint Type column, `DPC_vSphere_Cluster_Deploy` wizard pages, Drift column, Blueprint Assist in the Studio desktop |
 
 ### Disclaimer
 
@@ -56,10 +57,10 @@ By the end of the session, attendees will be able to:
 
 1. Navigate the DAP Portal (Home, Assets, Catalog, Identity Management) and the DAP Orchestrator.
 2. Read the Orchestrator Dashboard (Alerts, Events, Infrastructure & Deployments health, Rules & Tags).
-3. Browse and filter Inventory/Infrastructure across Private Cloud, Edge, Storage, AI, External Connection, and Free Pool asset types.
+3. Browse and filter Inventory/Infrastructure across Private Cloud, Edge, AI, Storage, Network, External Connection, and Free Pool asset types.
 4. Drill into a physical node to review hardware health, firmware versions, and available updates.
 5. Distinguish Offer Blueprints from Utility Blueprints in the Blueprints catalog.
-6. Deploy a blueprint end-to-end using the Deploy wizard (Deployment Name → Configuration → Summary).
+6. Deploy a blueprint end-to-end using the Deploy wizard (Deployment Name → one page per input group → Summary).
 7. Monitor deployment status/history from the Deployments list and describe basic Day-2 concepts (reinstall, drift, update).
 
 ### 1.3 Facilitation Notes
@@ -80,7 +81,7 @@ By the end of the session, attendees will be able to:
 | 0:00–0:15 | 15 min | Welcome, objectives, environment access | Lecture |
 | 0:15–0:35 | 20 min | Module 1: Platform Overview (Home, Assets, Catalog, Identity Management cards) | Lecture + Demo |
 | 0:35–1:00 | 25 min | Module 2: Orchestrator Dashboard | Demo + Lab |
-| 1:00–1:35 | 35 min | Module 3: Orchestrator Administrator (System Settings, Entitlement, Security, Plugins, Support) | Demo + Lab |
+| 1:00–1:35 | 35 min | Module 3: Orchestrator Administrator (System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates) | Demo + Lab |
 | 1:35–1:45 | 10 min | Break | — |
 | 1:45–2:15 | 30 min | Module 4: Inventory & Infrastructure deep dive | Demo + Lab |
 | 2:15–2:30 | 15 min | Module 5: Blueprints Catalog | Demo |
@@ -107,14 +108,15 @@ By the end of the session, attendees will be able to:
 
 **Talking points:**
 
-- The Portal Home page is the entry point above the Orchestrator: **Assets** (onboard/monitor Dell hardware), **Catalog** (curated library of validated blueprints/plugins), **Identity Management** (users/access).
-- **Manage Your Infrastructure → Orchestrator** is where day-to-day inventory, blueprint, and deployment work happens (opens in a new tab/window).
-- Point out **Additional Services** (AIOps Integration, AI Solution Assistant) as "Coming Soon" — sets roadmap expectations without over-promising.
-- **PowerStore onboarding prerequisites:** Mention that onboarding PowerStore arrays requires a dedicated local PowerStore account with the Storage Administrator role, and TLS trust with the PowerStore management certificate. The DAP OXY component must be able to reach the floating management IP and all cluster nodes.
+- The lab opens on the Portal Home page. The tab strip above it also has **Desktop** (a Windows workstation with a terminal, VS Code, and SDDC Manager / VCF Operations shortcuts) and **Sites**, plus the **SaaS / On-Premises** and **Populated / Empty** switches. Ask attendees to keep **SaaS** and **Populated**.
+- The Portal Home page is the entry point above the Orchestrator. Under **Explore the Portal**: **Assets** (onboard/monitor Dell hardware), **Catalog** (curated library of validated blueprints/plugins), **Identity Management** (users/access). **Licenses** and **Tag Library** cards may also appear.
+- **Manage Your Infrastructure → Orchestrator** is where day-to-day inventory, blueprint, and deployment work happens. In the real product it opens in a new tab; in the simulator it opens in the same tab.
+- **Additional Services** (AIOps Integration, AI Solution Assistant) is not shown in this build, so mention it only as roadmap if asked.
+- **PowerStore onboarding prerequisites:** Mention that onboarding PowerStore arrays requires a dedicated local PowerStore account with the Storage Administrator role, and TLS trust with the PowerStore management certificate. The Orchestrator (or an Orchestrator Proxy) must be able to reach the floating management IP and all cluster nodes.
 - **PowerEdge onboarding:** Note that PowerEdge servers can be onboarded as individual assets or as part of clusters (Private Cloud, Free Pool). Onboarding typically involves network connectivity, credentials, and discovery mechanisms.
-- **Entitlement tokens and certificates:** Explain that entitlement tokens and certificates are DDPC (Dell Demo Center) only features used for validating access and licensing in the demo environment. These are not used in production DAP deployments.
+- **Entitlement tokens and certificates:** These live in the Portal under **Settings → Entitlement**, on the **Tokens**, **Support Account**, **Certificates**, and **Licenses** tabs. A token is pasted in from the customer's Dell **My Account**.
 
-**Demo:** Log into the Portal, tour each card, click "Go to Orchestrator."
+**Demo:** Log into the Portal, tour each card, click the **Orchestrator** card (labelled "Go to Orchestrator" in the On-Premises experience).
 
 **Lab checkpoint:** Attendees log in and locate all three pillar cards plus the Orchestrator link.
 
@@ -133,7 +135,8 @@ By the end of the session, attendees will be able to:
 - **Alerts (last 24 hours)**: Critical / Error / Warning / Information counts — first place to check platform health.
 - **Events** table: chronological log of orchestrator activity (web-socket connections, executions, drift checks) — useful for troubleshooting.
 - **Infrastructure and Deployments** rings: Infrastructure ring = count/state of onboarded assets (Processing, Online, Disconnected, Maintenance, Updating); Deployments ring = lifecycle status (Completed, In Progress, Cancelled, Failed).
-- **Rules and Tags** tab: automation rules and resource tags applied across the environment.
+- **Rules and Tags**: two tabs, **Rules** and **Resource Tags** — automation rules and resource tags applied across the environment.
+- Alerts can be **acknowledged** and **unacknowledged** from the Alerts list (new in 2.1.1.3). Uninstalled deployments count toward **Failed** on the Deployments ring.
 
 **Demo:** Walk the dashboard top-to-bottom, click "View All" on Alerts/Events.
 
@@ -151,7 +154,7 @@ By the end of the session, attendees will be able to:
 
 **Talking points:**
 
-- Reached via gear icon → **Settings**. Walk through each tab:
+- Reached from the **Administration** group (gear icon) in the Orchestrator's left navigation. Its menus are System Settings, Entitlement, Security, Plugins, Support, Proxy Servers (SaaS only), Updates, Hardware Enablement Kits, and NativeEdge Policies. Walk through the main ones:
 
 #### System Settings
 
@@ -187,9 +190,12 @@ By the end of the session, attendees will be able to:
 - System logs and troubleshooting resources
 - Contact information for Dell support
 
+- Don't confuse this with the gear icon at the top right of the **Portal**: that opens Portal Settings (Identity Management, Entitlement with Tokens / Support Account / Certificates / Licenses, Audit Log, Tag Library; System Settings and Security there appear On-Premises only).
+- The About dialog shows version **2.1.1.3-29909564**.
+
 - Tie back to real-world scenarios per audience: a GSI managing 30 customer tenants needs to standardize system settings and security policies across tenants; an ISV uses Plugins to integrate their custom components; a Partner uses Support to resolve issues and Entitlement to validate customer licenses.
 
-**Demo:** Open Settings, step through each tab (System Settings, Entitlement, Security, Plugins, Support) and explain the key options available in each.
+**Demo:** Expand Administration, step through each menu (System Settings, Entitlement, Security, Plugins, Support, Proxy Servers, Updates) and explain the key options available in each.
 
 **Lab checkpoint:** Attendees identify which settings tab they would use for common administrative tasks (e.g., where to check license status, where to manage plugins, where to configure security settings).
 
@@ -206,11 +212,12 @@ By the end of the session, attendees will be able to:
 **Talking points:**
 
 - Left nav under **Inventory**: Infrastructure, Virtual Machines, Deployments, Blueprints.
-- Infrastructure filter chips: **All / Private Cloud / Edge / Storage / AI / External Connection / Free Pool** — step through each chip and explain the category:
-  - **Private Cloud** = Nutanix/VMware/OpenShift clusters
-  - **Edge** = edge computing assets
-  - **Storage** = storage arrays including PowerStore
-  - **AI** = AI infrastructure assets
+- Infrastructure filter chips: **All / Private Cloud / Edge / AI / Storage / Network / External Connection / Free Pool** — step through each chip and explain the category:
+  - **Private Cloud** = VMware VCF (`demo-dpc-vmw01`), VMware vSphere (`demo-dpc-vsp01`), Nutanix (`demo-ntx01`), OpenShift (`demo-ocp01`), and Azure Local (`demo-azl01`) clusters
+  - **Edge** = NativeEdge clusters and devices
+  - **AI** = AI infrastructure assets (the `demo-aifactory` Kubernetes cluster and its GPU nodes)
+  - **Storage** = PowerStore arrays (`demo-powerstore01`–`03`)
+  - **Network** = PowerSwitch switches
   - **External Connection** = Kubernetes and vCenter connections at this time
   - **Free Pool** = unassigned/bare PowerEdge servers ready for provisioning
 - Grid columns matter: Asset Type, Environment, Status, Provisioning State, Device Model, Version, Tags — these drive filtering/sorting at scale.
@@ -225,51 +232,54 @@ By the end of the session, attendees will be able to:
 #### Storage & PowerStore walkthrough
 
 - Select the **Storage** chip to show storage assets.
-- Click on a PowerStore row to open its summary.
+- Click on a PowerStore row to open its side panel (the name itself is not a link). The panel shows the model, Current OS Version, available updates, last job, and the PowerStore Manager link.
 - Click the **PowerStore Manager** link to launch the PowerStore management interface. This provides direct access to the native PowerStore console for advanced storage management.
 
 #### Dell Private Cloud plugin showcase via vSphere
 
-- Navigate to **Infrastructure → Private Cloud VMware vSphere**.
-- Click **Launch Dell Private Cloud** in the top right to open the vSphere interface.
+- Navigate to **Infrastructure → Private Cloud** and click the `demo-dpc-vsp01` (VMware vSphere) row.
+- Click **Launch Dell Private Cloud** to open the vSphere Client. (On `demo-dpc-vmw01`, the VCF cluster, the same link opens the VCF vSphere Client instead.)
 - Navigate to **Datacenter → Cluster** then click the **Configure** tab.
-- Scroll to the **Dell Private Cloud** plugin and showcase all available tabs:
+- Scroll to the **Dell Private Cloud** plugin and showcase all available views:
+  - **Dashboard** — summary of the cluster's Dell Private Cloud state
   - **System** — overall system health and status
+  - **Hosts** — the cluster's hosts (on VCF, the Commission Hosts wizard lives here)
   - **Physical View** — front/back chassis view with health information
   - **Settings** — configuration options
-  - **Updates** — firmware and software updates (zero day patching allowed)
+  - **Updates** and **Compliance** — firmware and software updates (zero day patching allowed)
   - **Security** — security settings and policies
   - **Support** — support resources and diagnostics
-- Emphasize that all Dell Private Cloud outcomes have the same set of tabs, allowing for administrative consistency across different outcomes.
+- Emphasize that all Dell Private Cloud outcomes have the same set of views, allowing for administrative consistency across different outcomes.
+- Optional: on the vSphere cluster, the **Dell VSI** plugin manages PowerStore datastores, and the changes show in PowerStore Manager and the Orchestrator. For VCF, **SDDC Manager** and **VCF Operations** open from the shortcuts on the **Desktop** tab, and **NSX Manager** opens from links inside them.
 - **Important:** When finished with the vSphere walkthrough, logout from vSphere to return to the Orchestrator simulator. Only show this vSphere perspective once during the module.
 
 #### Node drilling walkthrough
 
-- Drilling into a node opens its native management console view (Overview / Physical View / Updates / Security / Settings / Support) — show Physical View (front/back chassis view with health), and Updates tab (firmware/update advisor).
+- Clicking a host's name in an expanded cluster opens the node's details page in the Orchestrator (hardware, health, firmware, and updates). The chassis **Physical View** and **Updates** views shown above live in the Dell Private Cloud plugin, reached through **Launch Dell Private Cloud**.
 
 #### Storage & PowerStore lifecycle details
 
 PowerStore arrays appear as **Storage** assets in DAP once onboarded. Use these points when attendees ask about PowerStore lifecycle management:
 
-- **Prerequisites for onboarding:** PowerStore T or Q model running **PowerStoreOS 3.0 or later** (PowerStoreOS 4.0 or later is required for DAP-orchestrated software upgrades); a dedicated local PowerStore account with the **Storage Administrator** role; TLS trust with the PowerStore management certificate; the DAP OXY component able to reach the floating management IP and all cluster nodes.
+- **Prerequisites for onboarding:** PowerStore T or Q model; a dedicated local PowerStore account with the **Storage Administrator** role; TLS trust with the PowerStore management certificate; the Orchestrator (or an Orchestrator Proxy) able to reach the floating management IP and all cluster nodes.
 - **Onboarding flow:** In the DAP Portal, go to **Home → Go to Assets → Add Assets → Storage**. Enter the floating management IP, the dedicated Storage Administrator credentials, and certificate information, then click **Onboard**.
-- **In the Orchestrator:** Once onboarded, the PowerStore cluster is visible under **Inventory → Infrastructure**. Available actions include editing properties, testing the connection, running a **pre-upgrade health check**, and upgrading **PowerStoreOS** (PowerStoreOS 4.0 or later).
+- **In the Orchestrator:** Once onboarded, the PowerStore cluster is visible under **Inventory → Infrastructure**. Available actions include editing properties, testing the connection, running a **Pre-Update Health Check (PUHC)**, and updating **PowerStoreOS**.
 - **Health checks:**
   - **System Check** — built into PowerStoreOS; run before maintenance and periodically.
-  - **Pre-Upgrade Health Check (PUHC)** — included with upgrade packages; run before any OS upgrade.
+  - **Pre-Update Health Check (PUHC)** — included with update packages; must pass before the OS update can be applied.
   - **Health Check thin packages** — off-release packages that add checks for newly discovered issues; upload and install separately.
 - **OS updates through DAP:**
-  1. Download the PowerStoreOS upgrade package from Dell Support.
-  2. In the Orchestrator, select the PowerStore cluster and run a **pre-upgrade health check**.
+  1. Download the PowerStoreOS upgrade package from Dell Support. (In the simulator the offered release already appears under **Available Updates**.)
+  2. In the Orchestrator, select the PowerStore cluster and click **Run Health Check** (the PUHC).
   3. Review results and remediate any issues.
-  4. Initiate **Upgrade** and apply the package.
+  4. Click **Update** and apply the package from **Available Updates**.
   5. Monitor the job through **Events**, **Alerts**, and **Jobs**.
   6. Re-run health checks after the upgrade completes.
 - **Planning note:** Nondisruptive upgrades (NDU) are supported, but plan them during maintenance windows or low activity because half of the system hardware resources may be unavailable during parts of the upgrade. Also verify that any installed Health Check, Language Pack, or Disk Firmware packages are compatible with the new PowerStoreOS release.
 
-**Demo:** Step through each Infrastructure filter chip (All, Private Cloud, Edge, Storage, AI, External Connection, Free Pool). For External Connection, show the vCenter connection and Import to NativeEdge option. For Storage, show PowerStore Manager link. Launch Dell Private Cloud via vSphere and showcase all plugin tabs. Expand a cluster, open a member host, review Physical View and Updates.
+**Demo:** Step through each Infrastructure filter chip (All, Private Cloud, Edge, AI, Storage, Network, External Connection, Free Pool). For External Connection, show the vCenter connection and Import to NativeEdge option. For Storage, open a PowerStore side panel and show the PowerStore Manager link. Launch Dell Private Cloud on the vSphere cluster and showcase all plugin views, including Physical View and Updates. Expand a cluster and open a member host's details page.
 
-**Lab checkpoint:** Attendees filter by each asset-type chip once, identify the External Connection options, locate PowerStore Manager link, and open one node's Physical View to identify health status and update information.
+**Lab checkpoint:** Attendees filter by each asset-type chip once, identify the External Connection options, locate the PowerStore Manager link, and find a PowerStore array's OS version and available update (`demo-powerstore01`: 3.6.1.2, offered 4.4.0.0).
 
 ---
 
@@ -283,12 +293,13 @@ PowerStore arrays appear as **Storage** assets in DAP once onboarded. Use these 
 
 **Talking points:**
 
-- Inventory → **Blueprints**, two tabs: **Offer Blueprints** (tailored to your specific product/configuration, e.g. `DPC_Nutanix_Cluster_Deployment`, `DPC_OpenShift_Cluster_Migration`) vs **Utility Blueprints** (support the infrastructure/services behind a deployment, not deployed directly).
-- Grid shows Status (Uploaded), Revision, Type (Service), Deployments count, Created By, Tags — reinforces blueprint versioning and reuse. For ISVs, this is effectively their product's storefront listing.
+- Inventory → **Blueprints**, two tabs: **Offer Blueprints** (tailored to your specific product/configuration, e.g. `DPC_Nutanix_Cluster_Deployment`, `DPC_OpenShift_Cluster_Migration`) vs **Utility Blueprints** (set up or maintain shared infrastructure, such as onboarding, node restore, or VM import; they have their own **Deploy** button and a **Parent Revision** column).
+- Grid shows Name, Status, Revision, Type, Deployment Type (Service / Container / Virtual Machine), Revision Date, Deployments count, Created By, Created, Tags — reinforces blueprint versioning and reuse. For ISVs, this is effectively their product's storefront listing.
+- The **Type** column (new in 2.1.1.3) shows provenance: **Dell Validated**, **ISV Validated**, **Studio** (built with Dell Automation Studio), or **Not Dell Validated**. Deploy runs an entitlement check first ("Validating entitlement…").
 - Three ways to get a blueprint into the catalog: **Deploy** (existing), **Add** (from catalog), **Upload** (your own package — the primary ISV workflow).
 - Mention (don't deep-dive) that blueprint authoring/wrapping is covered in a separate, follow-on session for ISVs who want to publish their own software.
 
-**Demo:** Open Offer Blueprints tab, sort by Deployments to show which blueprints are most used.
+**Demo:** Open the Offer Blueprints tab, walk the Type column (Dell Validated vs Studio), then open the Utility Blueprints tab.
 
 ---
 
@@ -302,19 +313,19 @@ PowerStore arrays appear as **Storage** assets in DAP once onboarded. Use these 
 
 **Talking points:**
 
-- Select a blueprint (e.g., `DPC_Nutanix_Cluster_Deployment`) → **Deploy**.
-- Wizard steps: **Deployment Name** → **Configuration** (Deployment Inputs — optionally load from a file, then fill required fields like File Server Root Path, cluster host table with service_tag/hypervisor_ip/controller_vm_ip) → **Summary** (review before submit).
+- Select a blueprint (e.g., `DPC_vSphere_Cluster_Deploy`, VMware 3.0.0) → **Deploy**. Other DPC offers in the catalog: `DPC_VCF_Cluster_Deploy`, `DPC_Nutanix_Cluster_Deployment` (1.3.0), `DPC_OpenShift_Cluster_Deployment` (1.6.1), `DPC_Azure_Local_Cluster_Deployment` (2.0.0).
+- Wizard steps: **Deployment Name** (filled in with a free name; inputs can also be loaded from a file here) → one page per input group → **Summary** (plan, execution graph, and inputs by group). For `DPC_vSphere_Cluster_Deploy` the pages are DPC License, Storage, Network Services, Artifact Source, VMware vCenter, Hosts, Dell Private Cloud VM, Virtual Network.
+- In the simulator every input is pre-filled, so attendees click **Next** through the pages. The same values are saved as files under `Documents\deploy-inputs` on the Desktop tab's workstation.
 - Point out required-field markers (`*`) and inline info tooltips (`ⓘ`) — a recurring UX pattern across all DAP forms.
-- Reference the embedded **simulated walkthrough video** pattern DAP surfaces for complex targets (e.g., "Nutanix Cluster Deployment walkthrough") — these substitute for a live target hardware demo in a training environment.
 
-**Demo:** Run the full wizard live once, narrating each field.
+**Demo:** Run the full wizard live once, narrating each page.
 
-**Lab checkpoint:** Each attendee deploys the assigned sample blueprint end-to-end and confirms it appears in the Deployments list with status "Deployed" (or watches progress if async).
+**Lab checkpoint:** Each attendee deploys the assigned sample blueprint end-to-end and confirms it appears in the Deployments list with status "Deployed" (or "In Progress" while it runs).
 
 **Common issues to pre-empt:**
 
-- Required cluster-host rows must be added via the **Add** button before **Update**/Next is enabled.
-- If using the platform file server for images, the checkbox must be ticked before the path field is usable.
+- While the deployment runs, the Logs tab shows "Execution graph will be available when the execution is finished." The log output is live; the graph appears at the end.
+- A second deployment of the same blueprint gets the next free name and address, so attendees should note their own deployment name.
 
 ---
 
@@ -328,9 +339,11 @@ PowerStore arrays appear as **Storage** assets in DAP once onboarded. Use these 
 
 **Talking points:**
 
-- Inventory → **Deployments**: Name, Target, Created, Status (Deployed / Uninstalled / Failed Install), Blueprint Name, Revision, Type, Deployments (sub-deployment count), Tags.
-- Point out revision badges (e.g., "1.3.0" with an icon) indicating blueprint version used at deploy time — segues into Day-2 concepts.
-- Briefly preview Day-2 lifecycle actions available from a deployment: **Update**, **Run workflow**, drift check status, reinstall — full depth is out of scope for this session but should be named as a GSI-relevant follow-on topic.
+- Inventory → **Deployments**: Name, Target, Created, Status (Deployed / In Progress / Failed Install / Uninstalled), Drift, Blueprint Name, Revision, Type, Deployments (sub-deployment count), Last Updated, Tags.
+- The **Drift** column shows Drifted, No Drift, Not Scanned, or Scanning. The seeded `demo-web-01` shows as drifted — a good GSI talking point.
+- Point out revision badges (e.g., "3.0.0" with an icon) indicating blueprint version used at deploy time — segues into Day-2 concepts.
+- Briefly preview Day-2 lifecycle actions available from a deployment: **Update Deployment**, **Run Workflow**, **Check Drift**, **Reinstall** — full depth is out of scope for this session but should be named as a GSI-relevant follow-on topic.
+- Seeded deployments are protected and cannot be uninstalled; attendees can uninstall the deployment they created.
 
 **Demo:** Open the Deployments list, locate the attendee's own deployment, open it to show its detail/execution history.
 
@@ -343,7 +356,7 @@ PowerStore arrays appear as **Storage** assets in DAP once onboarded. Use these 
 - Recap the flow: **Portal → Orchestrator → Inventory (Infrastructure) → Blueprints → Deploy → Deployments (monitor)**.
 - Preview next-level topics, tailored by audience:
   - **Partners:** deeper product-specific deploy scenarios, quoting/positioning guidance.
-  - **ISVs:** blueprint authoring/wrapping (Blueprint Assist), publishing to the Catalog, versioning strategy.
+  - **ISVs:** blueprint authoring/wrapping (Blueprint Assist), publishing to the Catalog, versioning strategy. Blueprint Assist (`dap-bpa` 0.34.0) can be tried in this lab: on the **Desktop** tab, **Instructions.txt** walks through installing it, connecting it to the Orchestrator, and building, linting, deploying, and fixing drift on blueprints from the terminal or VS Code.
   - **GSIs:** Day-2 update/drift/reinstall workflows, RBAC/multi-tenant standardization, Rules & Tags automation, API/CLI-driven deployment at scale.
 - Collect feedback (use the in-app Feedback tab shown throughout the portal as a talking point).
 

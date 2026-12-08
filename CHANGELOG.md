@@ -17,8 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added on-premises login option instruction in Student Lab Guide.
 - Added lab guide minimization note in Student Lab Guide.
 - Added simulator note to abstract in both Instructor Guide and Student Lab Guide, clarifying that the environment is built from a live functional environment.
-- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates (DDPC only) references to Module 1 in Instructor Guide.
-- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates (DDPC only) references to Lab 1 in Student Lab Guide.
+- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates references to Module 1 in Instructor Guide.
+- Added PowerStore onboarding certificate/user account, PowerEdge onboarding, and entitlement tokens/certificates references to Lab 1 in Student Lab Guide.
 - Updated README.md master agenda to include onboarding prerequisites in Module 1 description.
 - Enhanced Module 4 in Instructor Guide with detailed walkthroughs for each Infrastructure filter chip (All, Private Cloud, Edge, Storage, AI, External Connection, Free Pool).
 - Added External Connection walkthrough in Module 4 showing vCenter connection and Import to NativeEdge option for stopped VMs.
@@ -29,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated README.md master agenda and training flow diagram to reflect Module 4 enhancements (External Connection, PowerStore Manager, Dell Private Cloud plugin).
 
 ### Changed (Unreleased)
+
+- Updated the Student guide (v1.3), Instructor guide, screen flow slides, and README for the DAP 2.1.1.3 simulator: Portal Home ("Explore the Portal" and its card text), the Orchestrator's Administration menu in the left navigation, the Network chip and current Private Cloud clusters, the PowerStore side panel, versions and Pre-Update Health Check, the Dell Private Cloud plugin views and VCF consoles, the blueprint Type and Deployment Type columns, Utility Blueprints, `DPC_vSphere_Cluster_Deploy` and its input pages, the Drift column, and Blueprint Assist on the Desktop tab.
 
 - Rewrote the Student Lab Guide (v1.1): added lab overview with timings, key terms, note-taking table for Lab 2, and checkpoint questions for every lab; split Labs 1 and 3 into parts; fixed duplicate filter chip, broken formatting, and Lab 5/6 step inconsistencies; removed em-dashes.
 
